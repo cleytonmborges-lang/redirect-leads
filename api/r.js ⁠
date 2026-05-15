@@ -1,0 +1,17 @@
+js
+export default async function handler(req, res) {
+  const { id } = req.query;
+  const destino = 'https://engpocket.com.br/';
+  const webhook = 'https://webhook.gabrielzimmer.com.br/webhook/b4116583-34c0-403c-96bc-00149929af1f';
+
+  try {
+    await fetch(webhook, {
+      method: 'POST',
+      body: JSON.stringify({ lead_id: id }),
+    });
+  } catch (err) {
+    console.error('Webhook falhou:', err);
+  }
+
+  res.redirect(302, destino);
+}
